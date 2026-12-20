@@ -8,28 +8,44 @@
 <meta property="og:url" content="https://kyupark.github.io/hanyang-1889/">
 <meta property="og:title" content="Hanyang, 1889">
 <meta property="og:description" content="Fly over old Seoul as a magpie. Follow the river, change the seasons and land by a tiger painting.">
-<meta property="og:image" content="https://kyupark.github.io/hanyang-1889/public/visit/hanyang-1889.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://kyupark.github.io/hanyang-1889/public/visit/hanyang-1889.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="A magpie flies across the pond beneath Gyeonghoeru in old Seoul.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hanyang, 1889">
 <meta name="twitter:description" content="Fly over old Seoul as a magpie. Follow the river, change the seasons and land by a tiger painting.">
-<meta name="twitter:image" content="https://kyupark.github.io/hanyang-1889/public/visit/hanyang-1889.png">
+<meta name="twitter:image" content="https://kyupark.github.io/hanyang-1889/public/visit/hanyang-1889.jpg">
 <meta name="twitter:image:alt" content="A magpie flies across the pond beneath Gyeonghoeru in old Seoul.">
 <link rel="stylesheet" href="style.css">
 </head><body data-visit="static">
 <script>
   // Establish the first paint before any module is fetched. Without script,
   // the original HTML still offers a picture and a native film link.
-  document.body.dataset.visit='loading';
-  window.addEventListener('error',function bootstrapError(event){
-    if(event.target?.id!=='visit-module')return;
-    document.body.dataset.visit='static';
-    document.getElementById('requirement').textContent='The interactive page couldn’t load';
-    document.getElementById('requirement-note').textContent='Check your connection and reload, or watch the entry film here.';
-  },true);
+  (()=>{
+    document.body.dataset.visit='loading';
+    function entryMessage(heading,message){
+      document.body.dataset.visit='static';
+      document.getElementById('requirement').textContent=heading;
+      document.getElementById('requirement-note').textContent=message;
+    }
+    // Module downloads can stall before any of the world's own timers run.
+    const timer=setTimeout(()=>entryMessage('The interactive page is slow to load',
+      'You can wait, reload this page or watch the entry film here.'),8000);
+    function ready(){
+      clearTimeout(timer);
+      window.removeEventListener('error',failed,true);
+    }
+    function failed(event){
+      if(event.target?.id!=='visit-module')return;
+      ready();
+      entryMessage('The interactive page couldn’t load',
+        'Check your connection and reload, or watch the entry film here.');
+    }
+    window.addEventListener('error',failed,true);
+    document.addEventListener('hanyang-entry',ready,{once:true});
+  })();
 </script>
 <main id="arrival" aria-labelledby="arrival-title">
   <div class="edition">

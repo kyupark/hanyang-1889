@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122726">
+<title>Sources and credits · Hanyang, 1889</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3rem max(6vw,1.1rem) 6rem;max-width:920px;background:#122726;color:#f7edd8;font:1rem/1.6 system-ui,sans-serif}
+header{border-bottom:1px solid #788681;margin-bottom:2rem}a{color:#f7ce90;text-underline-offset:.19em}
+h1,h2{font:400 2.1rem/1.15 Georgia,serif}h1{font-size:clamp(2.8rem,9vw,5rem);letter-spacing:-.05em}
+h2{margin:2.5rem 0 .9rem}code{color:#bed2c8;overflow-wrap:anywhere;font: .87rem/1.45 ui-monospace,monospace}
+ul{list-style:none;padding:0}li{margin-bottom:.9rem}small{letter-spacing:.18em;color:#f7ce90}
+button{font:600 1rem system-ui;color:inherit;border:1px solid #84958e;background:#203c37;padding:.7rem 1rem;cursor:pointer;border-radius:.25rem}
+dialog{background:#102522;color:#f7edd8;border:1px solid #657e74;padding:0;width:min(92vw,810px);max-height:85vh;max-height:85dvh}
+dialog::backdrop{background:#041010be}
+dialog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:#18322e;margin:0}
+dialog h2{margin:0;font-size:clamp(1.15rem,3vw,1.5rem)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .92rem/1.55 ui-monospace,monospace;padding:1rem;margin:0}
+</style>
+</head>
+<body>
+<header><small>HANYANG &nbsp; / &nbsp; 1889</small>
+<h1>Sources and credits</h1>
+<p>This is an interpretation of Seoul in the late Joseon period. The lanes, individual houses, people and weather are imagined. The same world was used to make the film and stills.</p></header>
+<h2>Land and water</h2>
+<p>Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Distant relief also uses ETOPO1, produced by the NOAA National Geophysical Data Center. Credit to DOC/NOAA/NESDIS/NCEI, National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce.</p>
+<p>These U.S. Government source datasets are in the public domain in the United States. Mapzen processed the elevation tiles distributed through the Registry of Open Data on AWS. We resampled and smoothed the terrain, reduced modern roof and canopy effects, adjusted streets, watercourses and summits, and calculated horizon slopes from the modified heights. These artistic changes are our own. No agency endorsement is implied. The data carry no warranty and are unsuitable for navigation.</p>
+<p><code>https://registry.opendata.aws/terrain-tiles/</code><br><code>https://github.com/tilezen/joerd/blob/master/docs/attribution.md</code></p>
+<p>Wongaksa and Dongmyo positions were checked against © OpenStreetMap contributors via Mapcarta. OpenStreetMap data are available under the <a href="ODbL-1.0.txt" download aria-haspopup="dialog">Open Database License 1.0</a>. The illustrated map is drawn in the browser. No map tiles are loaded.</p>
+<p><code>https://www.openstreetmap.org/copyright</code><br><code>https://mapcarta.com/W320791143</code><br><code>https://mapcarta.com/W229028027</code></p>
+<h2>Field recordings</h2>
+<p>The soundscape uses edited excerpts from eight Freesound recordings dedicated under <a href="CC0-1.0.txt" download aria-haspopup="dialog">CC0 1.0 Universal</a>. The field recordings are modern. The daytime film uses only the layers appropriate to its route.</p>
+<ul>
+<li>Street_sounds Seoul_2.wav · 3bagbrew<br><code>https://freesound.org/people/3bagbrew/sounds/345025/</code></li>
+<li>Namdaemun street market, Seoul, Korea · dikolson<br><code>https://freesound.org/people/dikolson/sounds/405399/</code></li>
+<li>River flowing. · Tom_Kaszuba<br><code>https://freesound.org/people/Tom_Kaszuba/sounds/660265/</code></li>
+<li>WavesOnTheShore.wav · richardemoore<br><code>https://freesound.org/people/richardemoore/sounds/260263/</code></li>
+<li>Eurasian Magpie Calling · naturenotesuk<br><code>https://freesound.org/people/naturenotesuk/sounds/555096/</code></li>
+<li>Birds on Spring Forest · kynodelia<br><code>https://freesound.org/people/kynodelia/sounds/829767/</code></li>
+<li>Night summer Bugs in Ansan-si · kynodelia<br><code>https://freesound.org/people/kynodelia/sounds/829171/</code></li>
+<li>Frogs by night in summer · kynodelia<br><code>https://freesound.org/people/kynodelia/sounds/829170/</code></li>
+</ul>
+<h2>Art and code</h2>
+<p>The architecture, animals, people, paintings, surface detail and cloud textures are original procedural work. The score, <i>Along the Eaves</i>, and its instrumental sounds were composed and synthesized for this world. Historical maps and photographs informed the reconstruction. No historical image, third-party font file or graphics library is embedded. Lettering uses fonts available on your device.</p>
+<p>JavaScript was bundled with <a href="esbuild-MIT.txt" download aria-haspopup="dialog">esbuild · MIT licence</a>.</p>
+<p><a href="../../">Return to Hanyang</a></p>
+<dialog id="terms" aria-labelledby="document-name">
+<header><h2 id="document-name">Licence</h2><form method="dialog"><button autofocus>Close</button></form></header>
+<pre tabindex="0" aria-live="polite"></pre>
+</dialog>
+<script type="module">
+const terms=document.querySelector('#terms');
+const body=terms.querySelector('pre');
+let documentNumber=0;
+if(terms.showModal)for(const link of document.querySelectorAll('a[download]')){
+  link.addEventListener('click',async event=>{
+    event.preventDefault();
+    const current=++documentNumber;
+    document.querySelector('#document-name').textContent=link.textContent;
+    body.textContent='Opening the licence…';
+    terms.showModal();
+    terms.scrollTop=0;
+    try{
+      const response=await fetch(link.href);
+      if(!response.ok)throw Error();
+      const text=await response.text();
+      if(documentNumber===current)body.textContent=text;
+    }catch{
+      if(documentNumber===current)body.textContent='The licence could not load. Close this panel and try again.';
+    }
+  });
+}
+</script>
+</body></html>

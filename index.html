@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172322"><link rel="icon" href="data:,">
+<title>Hanyang, 1889 · A magpie’s flight</title>
+<meta name="description" content="See old Seoul as a magpie. Follow a guided flight or take the controls and explore the city on foot and in the air.">
+<link rel="stylesheet" href="style.css">
+</head><body data-visit="static">
+<main id="arrival" aria-labelledby="arrival-title">
+  <div class="edition">
+    <header class="arrival-title">
+      <div class="imprint"><span class="seal" lang="ko">한<br>양</span><span>JOSEON<br><b>1889</b></span></div>
+      <h1 id="arrival-title">Hanyang</h1>
+      <p class="strap">Old Seoul, through a magpie’s eyes.</p>
+    </header>
+    <div class="scene-frame" id="scene-frame">
+      <img id="scene-photo" src="./public/visit/pond.webp" width="1920" height="1080" fetchpriority="high" alt="A magpie in front of the palace pavilion and its reflection.">
+      <p id="image-error" hidden>Scene unavailable. Try the next view.</p>
+      <video hidden id="film" playsinline preload="none" aria-label="A magpie’s guided flight through Hanyang, 1889"></video>
+      <div hidden id="movie-controls" role="group" aria-label="Film controls">
+        <button id="film-pause" class="transport" type="button" aria-label="Play film">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play-icon" d="M3 1.2 15 8 3 14.8Z"/></svg>
+        </button>
+        <input id="film-position" type="range" min="0" max="74" value="0" step=".1" aria-label="Film position">
+        <span id="film-time">0:00</span>
+        <button id="film-audio" type="button" aria-label="Mute film">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+        </button>
+        <button id="film-large" type="button" aria-label="Enlarge film" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="loading" hidden>
+      <p id="load" role="status">Opening the valley</p>
+      <p class="auto-note">The guided flight starts automatically.</p>
+      <button id="skip-load" hidden>View the film and stills instead</button>
+    </div>
+    <div id="gallery">
+      <div id="scene-strip" hidden>
+        <div id="scene-title" aria-live="polite"><span id="scene-en">Gyeonghoeru</span><span id="scene-ko" lang="ko">경회루</span></div>
+        <div class="paging"><button id="prev-scene" aria-label="Previous scene">←</button>
+        <span id="scene-count">01 / 04</span><button id="next-scene" aria-label="Next scene">→</button></div>
+      </div>
+    </div>
+    <div id="visitor">
+      <a id="watch-film" class="primary" href="./public/visit/flight.mp4">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.2 15 8 3 14.8Z"/></svg><b id="film-label">Watch the guided flight</b> <span>1:14</span>
+      </a>
+      <button id="back-to-scenes" hidden>← Back to the scenes</button>
+      <p id="movie-note" role="status"></p>
+      <template id="open-movie"><a href="./public/visit/flight.mp4">Open film directly</a></template>
+      <div class="requirement"><h2 id="requirement">The 3D world needs JavaScript and WebGPU</h2>
+        <p id="requirement-note">Use desktop Chrome with graphics acceleration and a keyboard. You can watch the film here.</p>
+        <button id="retry-world" hidden>Try the 3D world again ↗</button>
+      </div>
+      <a class="source-link" href="./public/licences/index.html" target="_blank" rel="noopener">Sources &amp; credits ↗</a>
+    </div>
+  </div>
+</main>
+<canvas id="world" aria-label="Fly and walk through Hanyang" tabindex="0"></canvas>
+<div id="start" hidden>
+  <div class="front">
+    <div class="imprint"><span class="seal" lang="ko">한<br>양</span><span>JOSEON<br><b>1889</b></span></div>
+    <h1>Hanyang</h1>
+    <p class="strap">Old Seoul, through a magpie’s eyes.</p>
+    <div id="choices" hidden>
+      <button id="watch" class="primary">Guided flight <span>▷</span></button>
+      <button id="play">Fly yourself <span>↗</span></button>
+    </div>
+  </div>
+  <div class="frontFoot" hidden><button id="fromMap">Explore the map</button><i></i><button id="info">Field notes</button></div>
+</div>
+<div id="hud" hidden>
+  <div id="heading">
+    <span class="seal" lang="ko">한<br>양</span>
+    <div><div class="heading-mini" id="mode"></div><div id="place"></div></div>
+  </div>
+  <nav id="actions" aria-label="World controls">
+    <button id="audio" aria-label="Sound" title="Sound · F" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span id="sound-label">Sound off</span></button>
+    <button id="seasons" aria-expanded="false" aria-controls="season-panel" title="Change season · 1–4">Seasons <span aria-hidden="true">⌄</span></button>
+    <button id="map" title="Map · M">Map</button>
+    <button id="studio" title="World studio · Tab">Studio</button>
+    <button id="guide" title="Flight guide · Esc">Guide</button>
+    <div id="season-panel" role="group" aria-label="Change the season" hidden>
+      <button data-season="0">Spring</button><button data-season="1">Summer</button>
+      <button data-season="2">Autumn</button><button data-season="3">Winter</button>
+      <button id="original-season">Follow the tour</button>
+    </div>
+  </nav>
+  <div id="hint"></div><div id="toast" role="status"></div>
+  <div id="navigation">
+    <div id="deck">
+      <button id="toggle-pause" class="transport" aria-label="Pause" title="Pause · P">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play-icon" d="M3 1.2 15 8 3 14.8Z"/></svg>
+      </button>
+      <nav id="chapters" aria-label="Jump to a scene">
+        <button data-shot="pond">Palace</button><button data-shot="spring">Garden</button>
+        <button data-shot="boat">Han River</button><button data-shot="stream">Bridge</button>
+        <button data-shot="landing">Market</button><button data-shot="perch">Tiger painting</button>
+      </nav>
+      <div id="free-actions" hidden>
+        <button id="to-stall">Visit the picture stall</button>
+        <button id="bird-action">Land</button>
+      </div>
+      <button id="switch-mode" title="Switch flight mode · G">Take control</button>
+    </div>
+    <div id="timeline" hidden><div></div></div>
+  </div>
+  <div id="touch" hidden>
+    <button data-key="KeyA" aria-label="Left">←</button><button data-key="KeyD" aria-label="Right">→</button>
+    <button data-key="KeyW" id="dive">Dive</button><button data-key="KeyS" id="soar">Climb</button>
+    <button data-key="Space" aria-label="Flap">Flap</button><button data-key="KeyE" id="perch">Land</button>
+  </div>
+</div>
+<dialog id="notes"><div class="noteGrid">
+ <button id="dismiss" aria-label="Close">×</button>
+ <div><div class="eyebrow">A MAGPIE’S FLIGHT</div><h2>Hanyang, 1889</h2>
+ <p>A guided flight takes you across old Seoul. Pick a scene along the bottom or change the season. Turn on sound to hear the markets and streams.</p>
+ <p>Choose <strong>Take control</strong> to steer. Use <strong>Visit the picture stall</strong> to arrive on foot, then perch beside the paintings or take off.</p>
+ <p>We interpreted maps and photographs from different years. The palace grounds reflect the late 1880s. The individual lanes, homes and people are imagined.</p>
+ <p class="credit">Relief adapted from SRTM and GMTED2010, courtesy of the U.S. Geological Survey via Mapzen. Positions checked against © OpenStreetMap contributors. <a href="./public/licences/index.html" target="_blank" rel="noopener">Sources &amp; credits ↗</a></p>
+ <button id="back" class="primary">Return</button></div>
+ <div><div class="eyebrow">FLIGHT GUIDE</div><dl>
+ <dt>A / D</dt><dd>Turn left / right</dd>
+ <dt>W / S</dt><dd>Dive / climb, or walk / back up</dd>
+ <dt>Space</dt><dd>Flap or take off</dd>
+ <dt>E</dt><dd>Land or take off</dd>
+ <dt>J</dt><dd>Perch from the road by the paintings</dd>
+ <dt>Shift / Q</dt><dd>Speed up / brake</dd>
+ <dt>C / B</dt><dd>Skim / look back</dd>
+ <dt>Drag</dt><dd>Look around</dd>
+ <dt>V / H</dt><dd>Camera / hide controls</dd>
+ <dt>M / Tab</dt><dd>Map / studio in free flight</dd>
+ <dt>1 – 4</dt><dd>Spring to winter</dd>
+ <dt>[ / ]</dt><dd>Earlier / later</dd>
+ <dt>G / P</dt><dd>Guided flight / pause</dd>
+ <dt>R / Esc</dt><dd>Restart / guide</dd></dl>
+ <button id="title">Return to title</button></div>
+</div></dialog>
+<script type="module" src="./src/visit.js"></script></body></html>

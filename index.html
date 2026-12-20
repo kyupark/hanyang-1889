@@ -4,8 +4,33 @@
 <meta name="theme-color" content="#172322"><link rel="icon" href="data:,">
 <title>Hanyang, 1889 · A magpie’s flight</title>
 <meta name="description" content="See old Seoul as a magpie. Follow a guided flight or take the controls and explore the city on foot and in the air.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyupark.github.io/hanyang-1889/">
+<meta property="og:title" content="Hanyang, 1889">
+<meta property="og:description" content="Fly over old Seoul as a magpie. Follow the river, change the seasons and land by a tiger painting.">
+<meta property="og:image" content="https://kyupark.github.io/hanyang-1889/public/visit/hanyang-1889.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="A magpie flies across the pond beneath Gyeonghoeru in old Seoul.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hanyang, 1889">
+<meta name="twitter:description" content="Fly over old Seoul as a magpie. Follow the river, change the seasons and land by a tiger painting.">
+<meta name="twitter:image" content="https://kyupark.github.io/hanyang-1889/public/visit/hanyang-1889.png">
+<meta name="twitter:image:alt" content="A magpie flies across the pond beneath Gyeonghoeru in old Seoul.">
 <link rel="stylesheet" href="style.css">
 </head><body data-visit="static">
+<script>
+  // Establish the first paint before any module is fetched. Without script,
+  // the original HTML still offers a picture and a native film link.
+  document.body.dataset.visit='loading';
+  window.addEventListener('error',function bootstrapError(event){
+    if(event.target?.id!=='visit-module')return;
+    document.body.dataset.visit='static';
+    document.getElementById('requirement').textContent='The interactive page couldn’t load';
+    document.getElementById('requirement-note').textContent='Check your connection and reload, or watch the entry film here.';
+  },true);
+</script>
 <main id="arrival" aria-labelledby="arrival-title">
   <div class="edition">
     <header class="arrival-title">
@@ -16,6 +41,7 @@
     <div class="scene-frame" id="scene-frame">
       <img id="scene-photo" src="./public/visit/pond.webp" width="1920" height="1080" fetchpriority="high" alt="A magpie in front of the palace pavilion and its reflection.">
       <p id="image-error" hidden>Scene unavailable. Try the next view.</p>
+      <div id="film-stage" hidden>
       <video hidden id="film" playsinline preload="none" aria-label="A magpie’s guided flight through Hanyang, 1889"></video>
       <div hidden id="movie-controls" role="group" aria-label="Film controls">
         <button id="film-pause" class="transport" type="button" aria-label="Play film">
@@ -26,14 +52,15 @@
         <button id="film-audio" type="button" aria-label="Mute film">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
         </button>
-        <button id="film-large" type="button" aria-label="Enlarge film" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <button id="film-large" type="button" aria-label="Full screen" title="Full screen" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shrink" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg>
         </button>
       </div>
+      </div>
     </div>
-    <div id="loading" hidden>
-      <p id="load" role="status">Opening the valley</p>
-      <p class="auto-note">The guided flight starts automatically.</p>
+    <div id="loading">
+      <p id="load" role="status">Opening the valley…</p>
+      <p class="auto-note"></p>
       <button id="skip-load" hidden>View the film and stills instead</button>
     </div>
     <div id="gallery">
@@ -45,12 +72,16 @@
     </div>
     <div id="visitor">
       <a id="watch-film" class="primary" href="./public/visit/flight.mp4">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.2 15 8 3 14.8Z"/></svg><b id="film-label">Watch the guided flight</b> <span>1:14</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.2 15 8 3 14.8Z"/></svg><b id="film-label">Watch the entry film</b> <span>1:14</span>
       </a>
+      <div id="film-finish" hidden>
+        <button id="watch-again" class="primary" type="button">Watch again</button>
+        <button id="browse-scenes" type="button">Browse the scenes</button>
+      </div>
       <button id="back-to-scenes" hidden>← Back to the scenes</button>
       <p id="movie-note" role="status"></p>
       <template id="open-movie"><a href="./public/visit/flight.mp4">Open film directly</a></template>
-      <div class="requirement"><h2 id="requirement">The 3D world needs JavaScript and WebGPU</h2>
+      <div class="requirement"><h2 id="requirement" tabindex="-1">The 3D world needs JavaScript and WebGPU</h2>
         <p id="requirement-note">Use desktop Chrome with graphics acceleration and a keyboard. You can watch the film here.</p>
         <button id="retry-world" hidden>Try the 3D world again ↗</button>
       </div>
@@ -74,7 +105,9 @@
 <div id="hud" hidden>
   <div id="heading">
     <span class="seal" lang="ko">한<br>양</span>
-    <div><div class="heading-mini" id="mode"></div><div id="place"></div></div>
+    <div><div class="heading-mini" id="mode"></div><div id="place"></div>
+      <div id="toast" role="status"></div><div id="hint"></div>
+    </div>
   </div>
   <nav id="actions" aria-label="World controls">
     <button id="audio" aria-label="Sound" title="Sound · F" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span id="sound-label">Sound off</span></button>
@@ -88,7 +121,6 @@
       <button id="original-season">Follow the tour</button>
     </div>
   </nav>
-  <div id="hint"></div><div id="toast" role="status"></div>
   <div id="navigation">
     <div id="deck">
       <button id="toggle-pause" class="transport" aria-label="Pause" title="Pause · P">
@@ -118,8 +150,8 @@
  <div><div class="eyebrow">A MAGPIE’S FLIGHT</div><h2>Hanyang, 1889</h2>
  <p>A guided flight takes you across old Seoul. Pick a scene along the bottom or change the season. Turn on sound to hear the markets and streams.</p>
  <p>Choose <strong>Take control</strong> to steer. Use <strong>Visit the picture stall</strong> to arrive on foot, then perch beside the paintings or take off.</p>
- <p>We interpreted maps and photographs from different years. The palace grounds reflect the late 1880s. The individual lanes, homes and people are imagined.</p>
- <p class="credit">Relief adapted from SRTM and GMTED2010, courtesy of the U.S. Geological Survey via Mapzen. Positions checked against © OpenStreetMap contributors. <a href="./public/licences/index.html" target="_blank" rel="noopener">Sources &amp; credits ↗</a></p>
+ <p>We used maps and photographs from different years. Gyeongbokgung includes the halls rebuilt in 1888. Later plans helped fill gaps. Individual lanes, homes, people and weather are imagined.</p>
+ <p class="credit">Relief adapted from SRTM and GMTED2010, courtesy of the U.S. Geological Survey via Mapzen. Two landmark locations checked against © OpenStreetMap contributors. <a href="./public/licences/index.html" target="_blank" rel="noopener">Sources &amp; credits ↗</a></p>
  <button id="back" class="primary">Return</button></div>
  <div><div class="eyebrow">FLIGHT GUIDE</div><dl>
  <dt>A / D</dt><dd>Turn left / right</dd>
@@ -135,7 +167,8 @@
  <dt>1 – 4</dt><dd>Spring to winter</dd>
  <dt>[ / ]</dt><dd>Earlier / later</dd>
  <dt>G / P</dt><dd>Guided flight / pause</dd>
+ <dt>F</dt><dd>Sound on or off</dd>
  <dt>R / Esc</dt><dd>Restart / guide</dd></dl>
  <button id="title">Return to title</button></div>
 </div></dialog>
-<script type="module" src="./src/visit.js"></script></body></html>
+<script id="visit-module" type="module" src="./src/visit.js"></script></body></html>
